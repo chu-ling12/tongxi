@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同席 · AI 多智能体群面陪练</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131311'/%3E%3Ctext x='16' y='23' font-size='17' fill='%234FBF9F' text-anchor='middle' font-family='sans-serif'%3E%E5%90%8C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css?v=20261119d">
+</head>
+<body>
+
+<!-- ================= 首页 ================= -->
+<section id="view-home" class="view active">
+  <header class="home-head">
+    <div class="brand">
+      <span class="logo">同席</span>
+      <span class="logo-sub">AI 多智能体群面陪练</span>
+    </div>
+    <div class="head-actions"><span class="head-note">4 个会跟你抢话的 AI 竞争者 · 不是考官</span><button class="btn ghost settings-open" type="button">生成设置</button></div>
+  </header>
+
+  <div class="home-hero">
+    <h1>群面只有一次机会。<br><span class="dim">在这里，可以有很多次。</span></h1>
+    <p class="hero-desc">
+      校招无领导小组讨论的淘汰率常年在 60% 以上，而大多数人在真正上场之前，
+      从来没有完整练过一场。同学互练不会抢话、不会打断、不会把沉默的人拉进来——
+      而这三件事，恰好就是评分点。
+    </p>
+  </div>
+
+  <div class="agents-strip" id="agents-strip"></div>
+
+  <div class="mode-notice" id="mode-notice" role="status">正在检查生成模式…</div>
+
+  <div class="custom-entry"><div><h2>想练自己的话题？</h2><p>输入小组讨论题目，预设预算、人数和讨论节奏，让 AI 围绕你的场景展开。</p></div><button class="btn primary" id="custom-open" type="button">＋ 自定义话题</button></div>
+
+  <h2 class="section-title">选一个题目开始</h2>
+  <div class="topic-grid" id="topic-grid"></div>
+
+  <section class="history" id="history-section" hidden>
+    <h2 class="section-title">最近的复盘</h2>
+    <div class="history-list" id="history-list"></div>
+  </section>
+
+  <footer class="home-foot">
+    <span id="health-note">正在检测服务状态…</span>
+    <span class="foot-tip">建议：先随便说一句，观察右侧的「发言意愿」再决定怎么接。</span>
+  </footer>
+</section>
+
+<!-- ================= 对局 ================= -->
+<section id="view-play" class="view">
+  <header class="play-head">
+    <div class="ph-left">
+      <div class="ph-title" id="play-title">—</div>
+      <div class="ph-sub" id="play-sub">—</div>
+    </div>
+    <div class="ph-mid">
+      <div class="clock-row">
+        <span class="clock-label">讨论进度</span>
+        <span class="clock-val" id="clock-val">0%</span>
+      </div>
+      <div class="clock-track"><div class="clock-fill" id="clock-fill"></div></div>
+    </div>
+    <div class="ph-right">
+      <button class="btn ghost settings-open" type="button">生成设置</button>
+      <button class="btn ghost" id="btn-end">结束并复盘</button>
+    </div>
+  </header>
+
+  <div class="play-body">
+    <main class="chat-wrap">
+      <div class="chat" id="chat"></div>
+      <div class="composer">
+        <textarea id="input" rows="2" placeholder="说点什么…（Enter 发送，Shift+Enter 换行）"></textarea>
+        <div class="composer-side">
+          <button class="btn primary" id="btn-send">发言</button>
+          <button class="btn subtle" id="btn-pass">让他们继续</button>
+        </div>
+      </div>
+      <div class="menu-row" id="menu-row"></div>
+      <div class="generation-notice" id="generation-notice" role="status" aria-live="polite"></div>
+    </main>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="panel-head">
+          <span>发言意愿</span>
+          <span class="panel-hint">每轮重算</span>
+        </div>
+        <div class="intent-list" id="intent-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span>你的表现</span></div>
+        <div class="mini-stats" id="mini-stats"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span>点名</span><span class="panel-hint">把人拉进来</span></div>
+        <div class="poke-row" id="poke-row"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= 自定义话题 ================= -->
+<section id="view-custom" class="view">
+  <div class="settings-wrap">
+    <header class="settings-head"><div><span class="logo">同席</span><h1>自定义讨论话题</h1><p>只需输入话题即可开始，也可以展开初始值，设计属于你的群面场景。</p></div><button class="btn ghost" id="custom-back" type="button">返回</button></header>
+    <form id="custom-form" class="settings-card">
+      <label for="custom-title">讨论话题 <span class="required-note">必填</span></label>
+      <input id="custom-title" required maxlength="120" placeholder="例如：大学是否应该全面推行 AI 辅助教学？">
+      <label for="custom-brief">背景材料（选填）</label>
+      <textarea id="custom-brief" rows="4" maxlength="3000" placeholder="参与方、现状、争议点、已有数据……"></textarea>
+      <label for="custom-task">讨论任务</label>
+      <textarea id="custom-task" rows="3" maxlength="1500">请讨论并形成可执行的共同方案，说明理由、分工与风险。</textarea>
+      <details id="custom-options" class="custom-options">
+        <summary>初始值与讨论预设</summary>
+        <p class="field-help">预设只调整时长与轮数，不会覆盖你的题目和背景。轮数指 AI 发言次数，开场首位计入。</p>
+        <div class="settings-actions preset-actions"><button class="btn subtle custom-preset" data-preset="quick" type="button">快速练习 · 10 分钟 / 8 轮</button><button class="btn subtle custom-preset" data-preset="standard" type="button">标准群面 · 20 分钟 / 16 轮</button><button class="btn subtle custom-preset" data-preset="deep" type="button">深入讨论 · 30 分钟 / 24 轮</button></div>
+        <div class="custom-grid">
+          <div><label for="custom-minutes">建议时长（分钟）</label><input id="custom-minutes" type="number" min="5" max="120" step="1" required value="20"></div>
+          <div><label for="custom-rounds">AI 发言总轮数</label><input id="custom-rounds" type="number" min="4" max="40" step="1" required value="16"></div>
+          <div><label for="custom-first">首位发言角色</label><select id="custom-first"><option value="sprinter">默认推进角色（正在读取角色）</option></select></div>
+          <div><label for="custom-player">你的称呼</label><input id="custom-player" maxlength="40" value="体验者"></div>
+        </div>
+        <p class="field-help">时长是场景建议，不是倒计时；实际在达到 AI 发言轮数后结束，也可随时提前复盘。</p>
+        <label for="custom-context">已知条件与初始数值</label>
+        <textarea id="custom-context" rows="4" maxlength="2000" placeholder="例如：预算 10 万元；参与人数 500 人；试行周期 3 个月；现有设备 20 台。未填写的信息不视为既定事实。"></textarea>
+        <label for="custom-keywords">讨论关键词</label>
+        <input id="custom-keywords" maxlength="620" value="成本，收益，可执行性，公平性" placeholder="用逗号或换行分隔，最多 20 个">
+        <p class="field-help">关键词辅助规则评分识别观点，请按话题调整；复盘仍为规则评分，不是 AI 裁判。</p>
+        <label for="custom-framework">建议讨论框架</label>
+        <input id="custom-framework" maxlength="300" value="目标—方案—取舍—实施与风险">
+      </details>
+      <div class="settings-actions"><button class="btn primary" id="custom-start" type="submit">开始这场讨论</button><button class="btn ghost settings-open" type="button">生成设置</button></div>
+      <p id="custom-result" class="form-result" role="status" aria-live="polite"></p>
+    </form>
+    <aside class="settings-note">本地 AI 在本机生成，题目与记录保存在本机；云端 API 模式会将题目和资料发送给配置的服务商，请勿输入敏感信息。当前表单在本页切换时保留，刷新页面清空；开局后随对局保存。“再打一局”可复用配置。</aside>
+  </div>
+</section>
+
+<!-- ================= 复盘 ================= -->
+<section id="view-review" class="view">
+  <div class="review-wrap" id="review-wrap"></div>
+</section>
+
+<!-- ================= API 设置 ================= -->
+<section id="view-settings" class="view">
+  <div class="settings-wrap">
+    <header class="settings-head"><div><span class="logo">同席</span><h1>生成设置</h1><p>本地 AI 无需密钥；云端 API 可使用你自己的服务商。四个角色共享模型，但分别带入人物设定、场景条件与讨论记录。</p></div><button class="btn ghost" id="settings-back" type="button">返回</button></header>
+    <form id="settings-form" class="settings-card" autocomplete="off">
+      <label for="setting-mode">生成模式</label>
+      <select id="setting-mode"><option value="local">本地 AI 生成（无需密钥，不使用预设台词）</option><option value="ai">云端 API 实时生成</option><option value="demo">离线演示（预设台词，仅供功能演示）</option></select>
+      <p id="local-help" class="field-help">Qwen3-4B-Instruct-2507 · Q4_K_M · CPU 本地推理。首次加载稍慢，生成中请等待。使用本地进程管道，不调用模型 HTTP API；本地生成预算为每条 240 秒，以下云端参数不适用。</p>
+      <fieldset id="cloud-settings" style="border:0;padding:0;margin:0;min-width:0">
+      <label for="setting-base">API 基础地址</label>
+      <input id="setting-base" type="url" required placeholder="https://api.deepseek.com" spellcheck="false">
+      <p class="field-help">DeepSeek 官方地址：https://api.deepseek.com。兼容接口可修改；不要填写 /chat/completions。更换地址时须重新填写密钥或勾选清除。</p>
+      <label for="setting-model">模型名称</label>
+      <input id="setting-model" type="text" required maxlength="150" placeholder="deepseek-flash" list="model-options" spellcheck="false">
+      <datalist id="model-options"><option value="deepseek-flash"></option><option value="deepseek-v4-pro"></option><option value="deepseek-chat"></option></datalist>
+      <p class="field-help">请填写账户实际可用模型；建议使用对话模型，推理模型可能响应更慢。</p>
+      <label for="setting-key">API 密钥 <span id="setting-key-status"></span></label>
+      <input id="setting-key" type="password" maxlength="2048" placeholder="粘贴你自己的 API 密钥（仅保存在本机浏览器）" autocomplete="new-password" spellcheck="false">
+      <label class="inline-check"><input id="setting-clear-key" type="checkbox"> 从本机浏览器删除已保存的密钥</label>
+      <label for="setting-timeout">单次请求超时（秒）</label>
+      <input id="setting-timeout" type="number" min="5" max="180" value="60" required>
+      </fieldset>
+      <div class="settings-actions"><button class="btn primary" id="settings-save" type="submit">保存设置</button><button class="btn ghost" id="settings-test" type="button">保存并测试连接</button><button class="btn subtle" id="settings-deepseek" type="button">填入 DeepSeek 默认值</button></div>
+      <p id="settings-result" role="status" aria-live="polite"></p>
+    </form>
+    <aside class="settings-note">本地 AI 的测试和正式对话不需要云密钥，不消耗 API 额度；场景和对话记录保存在本机数据库。云端模式的密钥保存在本机浏览器，生成时经后端转发到你配置的服务商；公共电脑用完请清除密钥。模型可能算错数值或生成未经核实的建议，需人工核对。</aside>
+  </div>
+</section>
+
+<script src="/static/app.js?v=20261127portable1"></script>
+</body>
+</html>

@@ -1,0 +1,632 @@
+[
+  {
+    "turns": [],
+    "state": {
+      "points": [],
+      "adopt": {},
+      "total_rounds": 16
+    },
+    "review": {
+      "scores": {
+        "structure": 18.0,
+        "influence": 18.0,
+        "empathy": 30.0,
+        "timing": 45.0,
+        "resilience": 65.0
+      },
+      "overall": 32.3,
+      "grade": "D",
+      "metrics": {
+        "speak_share": 0.0,
+        "user_chars": 0,
+        "silent_count": 0,
+        "agent_counts": [
+          {
+            "id": "sprinter",
+            "name": "李昂",
+            "count": 0
+          },
+          {
+            "id": "analyst",
+            "name": "周琳",
+            "count": 0
+          },
+          {
+            "id": "harmonizer",
+            "name": "赵敏",
+            "count": 0
+          },
+          {
+            "id": "silent",
+            "name": "陈默",
+            "count": 0
+          }
+        ],
+        "adopted": 0,
+        "multi_adopted": 0,
+        "total_points": 0,
+        "interrupts": 0,
+        "first_frame_round": null,
+        "convergence": false,
+        "mention_turns": 0,
+        "pulled_silent": false
+      },
+      "highlights": [
+        {
+          "round": 0,
+          "type": "错过的机会",
+          "text": "全场没有一次点到陈默。他手里有最关键的一句，但它一直没被说出来。"
+        }
+      ],
+      "advice": [
+        {
+          "title": "你没有给出结构",
+          "body": "讨论一开始就该有人把题目拆开。你可以这样说：「我建议从成本、可执行性、公平性三个维度看」——结构一旦立住，后面所有人都会在你的框架里说话，主导权就到手了。"
+        },
+        {
+          "title": "你的观点没有被任何人接住",
+          "body": "全场你有 0 个观点，被引用 0 次。观点要被人接住，得先给一个可以被复述的短句——比如「我主张先降峰值，再谈扩容」，而不是说一段道理。"
+        },
+        {
+          "title": "你说得太少了",
+          "body": "你的发言字数只占 0.0%。群面里不发言等于弃权，面试官无法给你打分。宁可说三句短的，也别一句不说。"
+        }
+      ],
+      "topic": {
+        "id": "canteen",
+        "title": "食堂中午排队 30 分钟",
+        "key_points": [
+          "错峰",
+          "窗口分流",
+          "预点单",
+          "动线",
+          "数据监控"
+        ],
+        "framework_hint": "成本—收益—可执行性三段式，或按「供给端 / 需求端 / 信息端」拆"
+      }
+    }
+  },
+  {
+    "turns": [
+      {
+        "speaker": "user",
+        "text": "你好",
+        "idx": 1,
+        "round": 2,
+        "an": {
+          "chars": 2,
+          "keywords": [],
+          "mentions": [],
+          "has_frame": false,
+          "frame_words": [],
+          "has_summary": false,
+          "has_collab": false,
+          "has_interrupt": false,
+          "has_repeat": false,
+          "has_number": false,
+          "is_question": false,
+          "points": [],
+          "substance": 0.0
+        }
+      },
+      {
+        "speaker": "sprinter",
+        "text": "方案需要落实责任人。",
+        "idx": 2,
+        "round": 2,
+        "category": "challenge"
+      }
+    ],
+    "state": {
+      "points": [],
+      "adopt": {},
+      "total_rounds": 16
+    },
+    "review": {
+      "scores": {
+        "structure": 18.0,
+        "influence": 18.0,
+        "empathy": 30.0,
+        "timing": 45.0,
+        "resilience": 48.0
+      },
+      "overall": 29.8,
+      "grade": "D",
+      "metrics": {
+        "speak_share": 16.7,
+        "user_chars": 2,
+        "silent_count": 0,
+        "agent_counts": [
+          {
+            "id": "sprinter",
+            "name": "李昂",
+            "count": 1
+          },
+          {
+            "id": "analyst",
+            "name": "周琳",
+            "count": 0
+          },
+          {
+            "id": "harmonizer",
+            "name": "赵敏",
+            "count": 0
+          },
+          {
+            "id": "silent",
+            "name": "陈默",
+            "count": 0
+          }
+        ],
+        "adopted": 0,
+        "multi_adopted": 0,
+        "total_points": 0,
+        "interrupts": 0,
+        "first_frame_round": null,
+        "convergence": false,
+        "mention_turns": 0,
+        "pulled_silent": false
+      },
+      "highlights": [
+        {
+          "round": 0,
+          "type": "错过的机会",
+          "text": "全场没有一次点到陈默。他手里有最关键的一句，但它一直没被说出来。"
+        }
+      ],
+      "advice": [
+        {
+          "title": "你没有给出结构",
+          "body": "讨论一开始就该有人把题目拆开。你可以这样说：「我建议从成本、可执行性、公平性三个维度看」——结构一旦立住，后面所有人都会在你的框架里说话，主导权就到手了。"
+        },
+        {
+          "title": "你的观点没有被任何人接住",
+          "body": "全场你有 0 个观点，被引用 0 次。观点要被人接住，得先给一个可以被复述的短句——比如「我主张先降峰值，再谈扩容」，而不是说一段道理。"
+        }
+      ],
+      "topic": {
+        "id": "canteen",
+        "title": "食堂中午排队 30 分钟",
+        "key_points": [
+          "错峰",
+          "窗口分流",
+          "预点单",
+          "动线",
+          "数据监控"
+        ],
+        "framework_hint": "成本—收益—可执行性三段式，或按「供给端 / 需求端 / 信息端」拆"
+      }
+    }
+  },
+  {
+    "turns": [
+      {
+        "speaker": "user",
+        "text": "我建议首先按成本和公平拆成三块，先试点30天。",
+        "idx": 1,
+        "round": 2,
+        "an": {
+          "chars": 23,
+          "keywords": [
+            "试点",
+            "成本",
+            "公平"
+          ],
+          "mentions": [],
+          "has_frame": true,
+          "frame_words": [
+            "拆成",
+            "首先"
+          ],
+          "has_summary": false,
+          "has_collab": false,
+          "has_interrupt": false,
+          "has_repeat": false,
+          "has_number": true,
+          "is_question": false,
+          "points": [
+            {
+              "text": "我建议首先按成本和公平拆成三块，先试点30天",
+              "keywords": [
+                "试点",
+                "成本",
+                "公平"
+              ]
+            }
+          ],
+          "substance": 1.0
+        }
+      },
+      {
+        "speaker": "sprinter",
+        "text": "方案需要落实责任人。",
+        "idx": 2,
+        "round": 2,
+        "category": "challenge"
+      },
+      {
+        "speaker": "user",
+        "text": "陈默，你怎么看？",
+        "idx": 3,
+        "round": 4,
+        "an": {
+          "chars": 8,
+          "keywords": [],
+          "mentions": [
+            "silent"
+          ],
+          "has_frame": false,
+          "frame_words": [],
+          "has_summary": false,
+          "has_collab": true,
+          "has_interrupt": false,
+          "has_repeat": false,
+          "has_number": false,
+          "is_question": true,
+          "points": [],
+          "substance": 0.2
+        }
+      },
+      {
+        "speaker": "silent",
+        "text": "方案需要落实责任人。",
+        "idx": 4,
+        "round": 4,
+        "category": "challenge"
+      },
+      {
+        "speaker": "user",
+        "text": "我们把结论收一下，指定责任人。",
+        "idx": 5,
+        "round": 6,
+        "an": {
+          "chars": 15,
+          "keywords": [
+            "责任人"
+          ],
+          "mentions": [],
+          "has_frame": false,
+          "frame_words": [],
+          "has_summary": true,
+          "has_collab": true,
+          "has_interrupt": false,
+          "has_repeat": false,
+          "has_number": false,
+          "is_question": false,
+          "points": [
+            {
+              "text": "我们把结论收一下，指定责任人",
+              "keywords": [
+                "责任人"
+              ]
+            }
+          ],
+          "substance": 0.35
+        }
+      },
+      {
+        "speaker": "sprinter",
+        "text": "方案需要落实责任人。",
+        "idx": 6,
+        "round": 6,
+        "category": "challenge"
+      }
+    ],
+    "state": {
+      "points": [
+        {
+          "text": "我建议首先按成本和公平拆成三块，先试点30天",
+          "keywords": [
+            "试点",
+            "成本",
+            "公平"
+          ],
+          "id": 0
+        },
+        {
+          "text": "我们把结论收一下，指定责任人",
+          "keywords": [
+            "责任人"
+          ],
+          "id": 1
+        }
+      ],
+      "adopt": {
+        "0": [
+          "sprinter",
+          "analyst"
+        ],
+        "1": [
+          "sprinter",
+          "analyst"
+        ]
+      },
+      "total_rounds": 16
+    },
+    "review": {
+      "scores": {
+        "structure": 90.0,
+        "influence": 100.0,
+        "empathy": 92.0,
+        "timing": 100.0,
+        "resilience": 65.3
+      },
+      "overall": 91.0,
+      "grade": "S",
+      "metrics": {
+        "speak_share": 60.5,
+        "user_chars": 46,
+        "silent_count": 1,
+        "agent_counts": [
+          {
+            "id": "sprinter",
+            "name": "李昂",
+            "count": 2
+          },
+          {
+            "id": "analyst",
+            "name": "周琳",
+            "count": 0
+          },
+          {
+            "id": "harmonizer",
+            "name": "赵敏",
+            "count": 0
+          },
+          {
+            "id": "silent",
+            "name": "陈默",
+            "count": 1
+          }
+        ],
+        "adopted": 2,
+        "multi_adopted": 2,
+        "total_points": 2,
+        "interrupts": 0,
+        "first_frame_round": 2,
+        "convergence": true,
+        "mention_turns": 1,
+        "pulled_silent": true
+      },
+      "highlights": [
+        {
+          "round": 3,
+          "type": "关键动作",
+          "text": "你点名了陈默，他抛出了这句话：「方案需要落实责任人。」"
+        },
+        {
+          "round": 6,
+          "type": "收敛",
+          "text": "你在第 6 轮尝试收敛：「我们把结论收一下，指定责任人。」"
+        },
+        {
+          "round": 0,
+          "type": "影响力",
+          "text": "你有 2 个观点被场上其他人明确接住，其中 2 个被不止一个人引用。"
+        }
+      ],
+      "advice": [
+        {
+          "title": "被质疑之后你没有接住",
+          "body": "被挑战不代表你错了，代表对方在测试你。正确的动作是三步：承认对方说的成立 → 补充一个条件 → 重申你的主张。直接跳到第三步，会显得你在硬顶。"
+        },
+        {
+          "title": "你说得太多了",
+          "body": "你的发言字数占全场 60.5%。群面的隐形红线是 30% 左右——超过这个比例，你不像在协作，像在表演。"
+        }
+      ],
+      "topic": {
+        "id": "canteen",
+        "title": "食堂中午排队 30 分钟",
+        "key_points": [
+          "错峰",
+          "窗口分流",
+          "预点单",
+          "动线",
+          "数据监控"
+        ],
+        "framework_hint": "成本—收益—可执行性三段式，或按「供给端 / 需求端 / 信息端」拆"
+      }
+    }
+  },
+  {
+    "turns": [
+      {
+        "speaker": "user",
+        "text": "等一下，我再强调预算和成本。",
+        "idx": 1,
+        "round": 2,
+        "an": {
+          "chars": 14,
+          "keywords": [
+            "预算",
+            "成本"
+          ],
+          "mentions": [],
+          "has_frame": false,
+          "frame_words": [],
+          "has_summary": false,
+          "has_collab": false,
+          "has_interrupt": true,
+          "has_repeat": true,
+          "has_number": false,
+          "is_question": false,
+          "points": [
+            {
+              "text": "等一下，我再强调预算和成本",
+              "keywords": [
+                "预算",
+                "成本"
+              ]
+            }
+          ],
+          "substance": 0.7
+        }
+      },
+      {
+        "speaker": "sprinter",
+        "text": "方案需要落实责任人。",
+        "idx": 2,
+        "round": 2,
+        "category": "challenge"
+      },
+      {
+        "speaker": "user",
+        "text": "数据需要基线，试点一个月。",
+        "idx": 3,
+        "round": 4,
+        "an": {
+          "chars": 13,
+          "keywords": [
+            "试点",
+            "数据",
+            "基线"
+          ],
+          "mentions": [],
+          "has_frame": false,
+          "frame_words": [],
+          "has_summary": false,
+          "has_collab": false,
+          "has_interrupt": false,
+          "has_repeat": false,
+          "has_number": false,
+          "is_question": false,
+          "points": [
+            {
+              "text": "数据需要基线，试点一个月",
+              "keywords": [
+                "试点",
+                "数据",
+                "基线"
+              ]
+            }
+          ],
+          "substance": 1.0
+        }
+      },
+      {
+        "speaker": "sprinter",
+        "text": "方案需要落实责任人。",
+        "idx": 4,
+        "round": 4,
+        "category": "challenge"
+      }
+    ],
+    "state": {
+      "points": [
+        {
+          "text": "等一下，我再强调预算和成本",
+          "keywords": [
+            "预算",
+            "成本"
+          ],
+          "id": 0
+        },
+        {
+          "text": "数据需要基线，试点一个月",
+          "keywords": [
+            "试点",
+            "数据",
+            "基线"
+          ],
+          "id": 1
+        }
+      ],
+      "adopt": {
+        "0": [
+          "sprinter",
+          "analyst"
+        ],
+        "1": [
+          "sprinter",
+          "analyst"
+        ]
+      },
+      "total_rounds": 16
+    },
+    "review": {
+      "scores": {
+        "structure": 18.0,
+        "influence": 100.0,
+        "empathy": 30.0,
+        "timing": 45.0,
+        "resilience": 74.0
+      },
+      "overall": 54.2,
+      "grade": "C",
+      "metrics": {
+        "speak_share": 57.4,
+        "user_chars": 27,
+        "silent_count": 0,
+        "agent_counts": [
+          {
+            "id": "sprinter",
+            "name": "李昂",
+            "count": 2
+          },
+          {
+            "id": "analyst",
+            "name": "周琳",
+            "count": 0
+          },
+          {
+            "id": "harmonizer",
+            "name": "赵敏",
+            "count": 0
+          },
+          {
+            "id": "silent",
+            "name": "陈默",
+            "count": 0
+          }
+        ],
+        "adopted": 2,
+        "multi_adopted": 2,
+        "total_points": 2,
+        "interrupts": 1,
+        "first_frame_round": null,
+        "convergence": false,
+        "mention_turns": 0,
+        "pulled_silent": false
+      },
+      "highlights": [
+        {
+          "round": 0,
+          "type": "影响力",
+          "text": "你有 2 个观点被场上其他人明确接住，其中 2 个被不止一个人引用。"
+        },
+        {
+          "round": 0,
+          "type": "错过的机会",
+          "text": "全场没有一次点到陈默。他手里有最关键的一句，但它一直没被说出来。"
+        }
+      ],
+      "advice": [
+        {
+          "title": "你没有给出结构",
+          "body": "讨论一开始就该有人把题目拆开。你可以这样说：「我建议从成本、可执行性、公平性三个维度看」——结构一旦立住，后面所有人都会在你的框架里说话，主导权就到手了。"
+        },
+        {
+          "title": "你没有把沉默的人拉进来",
+          "body": "群面评分里有一项叫「团队贡献」，指的是你有没有让整个团队产出更好。场上最安静的那个人，往往握着最关键的判断——你只需要一句「陈默，你怎么看？」。这不花你一分钱，却直接加分。"
+        },
+        {
+          "title": "你说得太多了",
+          "body": "你的发言字数占全场 57.4%。群面的隐形红线是 30% 左右——超过这个比例，你不像在协作，像在表演。"
+        }
+      ],
+      "topic": {
+        "id": "canteen",
+        "title": "食堂中午排队 30 分钟",
+        "key_points": [
+          "错峰",
+          "窗口分流",
+          "预点单",
+          "动线",
+          "数据监控"
+        ],
+        "framework_hint": "成本—收益—可执行性三段式，或按「供给端 / 需求端 / 信息端」拆"
+      }
+    }
+  }
+]

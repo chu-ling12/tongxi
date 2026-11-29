@@ -1,0 +1,20 @@
+# ===== 以下内容不上传到 GitHub =====
+
+# 2.4G 的 AI 模型文件（过大，GitHub 限制单个文件 100MB，应另用 HuggingFace 等托管）
+models/
+
+# 便携版工具链（248M）
+.tools/
+
+# 运行时环境（84M）
+runtime/
+
+# 编译产物 jar（48M，应由源码 src 重新构建）
+app/
+
+# 运行时产生的日志和数据
+logs/
+data/
+
+# 本地环境配置（可能含 API 密钥，勿上传）
+.env
