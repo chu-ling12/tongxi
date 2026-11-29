@@ -59,3 +59,14 @@
 普通运行只使用便携入口。`start.ps1`、`bootstrap.ps1` 等为开发入口，可能安装开发工具，不是用户启动所必需。修改源码后需自行准备 Maven 3.9+，用包内 JDK 执行 `mvn package`，将生成的 JAR 更新到 `app/tongxi-web.jar`。浏览器回归还需 Node 与 Playwright；它们不是程序运行依赖。
 
 逐文件哈希位于 `SHA256SUMS.txt`；运行 `scripts/verify-package.ps1` 可核对。第三方来源与许可见 `THIRD_PARTY_NOTICES.md`、`runtime/runtime-manifest.json`、`models/model-manifest.json` 与各运行库的许可文件。验收范围见 `PORTABLE_VALIDATION.md`；本机独立解压测试不等同于已经在多台实体电脑完成测试。
+
+## 本地模型获取（源码仓库）
+
+源码仓库不含约 2.5 GB 的 GGUF 模型本体（GitHub 单文件上限 100 MB）。模型的完整信息（文件名、大小、SHA256、来源与许可证）记录在 `models/model-manifest.json`。
+
+获取模型（二选一）：
+
+1. **自动下载**：运行 `scripts/download-model.ps1`，从 ModelScope 分片下载并自动校验 SHA256。
+2. **手动下载**：从 [ModelScope](https://modelscope.cn/models/unsloth/Qwen3-4B-Instruct-2507-GGUF) 或 [HuggingFace](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF) 下载 `Qwen3-4B-Instruct-2507-Q4_K_M.gguf`，放入 `models/` 目录。
+
+下载完成后请核对 SHA256（见 `SHA256SUMS.txt`，或运行 `scripts/verify-package.ps1`），确认无误后再启动本地 AI。

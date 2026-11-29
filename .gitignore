@@ -1,7 +1,8 @@
 # ===== 以下内容不上传到 GitHub =====
 
-# 2.4G 的 AI 模型文件（过大，GitHub 限制单个文件 100MB，应另用 HuggingFace 等托管）
-models/
+# 2.4G 的 AI 模型本体（过大，通过 scripts/download-model.ps1 下载）
+# 仅排除 .gguf 模型文件，保留 model-manifest.json / LICENSE 等元信息
+models/*.gguf
 
 # 便携版工具链（248M）
 .tools/

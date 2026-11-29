@@ -1,0 +1,15 @@
+{
+  "model": "Qwen3-4B-Instruct-2507",
+  "quantization": "Q4_K_M",
+  "file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "size_bytes": 2497281120,
+  "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "upstream": "https://github.com/QwenLM/Qwen3",
+  "original_weights": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+  "quantizer": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF",
+  "huggingface_revision": "a06e946bb6b655725eafa393f4a9745d460374c9",
+  "mirror": "https://modelscope.cn/models/unsloth/Qwen3-4B-Instruct-2507-GGUF",
+  "mirror_file_revision": "0b0406b39725d752255ffeb48f102c66f98e14aa",
+  "license": "Apache-2.0",
+  "engine": "https://github.com/abetlen/llama-cpp-python/releases/tag/v0.3.38"
+}
